@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>MongoDB Dashboard</h1>
+
+<section>
+    <h2>Users collection</h2>
+    <div class="grid grid-2">
+        <div class="card">
+            <h3>Add document</h3>
+            <p class="muted">Insert user profiles into the users collection.</p>
+            <div class="actions">
+                <a href="{% url 'insert-documents' 'users' %}"><button type="button">Open</button></a>
+            </div>
+        </div>
+        <div class="card">
+            <h3>List collection contents</h3>
+            <p class="muted">Display users with a configurable limit.</p>
+            <div class="actions">
+                <a href="{% url 'list-collection' 'users' %}"><button type="button">Open</button></a>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Find examples</h3>
+            <p class="muted">Run user find queries with filters.</p>
+            <div class="actions">
+                <a href="{% url 'find-examples' 'users' %}"><button type="button">Open</button></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Products collection</h2>
+    <div class="grid grid-2">
+        <div class="card">
+            <h3>Add document</h3>
+            <p class="muted">Insert product catalog entries.</p>
+            <div class="actions">
+                <a href="{% url 'insert-documents' 'products' %}"><button type="button">Open</button></a>
+            </div>
+        </div>
+        <div class="card">
+            <h3>List collection contents</h3>
+            <p class="muted">Display products with a configurable limit.</p>
+            <div class="actions">
+                <a href="{% url 'list-collection' 'products' %}"><button type="button">Open</button></a>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Find examples</h3>
+            <p class="muted">Run product find queries with filters.</p>
+            <div class="actions">
+                <a href="{% url 'find-examples' 'products' %}"><button type="button">Open</button></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Orders collection</h2>
+    <div class="grid grid-2">
+        <div class="card">
+            <h3>Add document</h3>
+            <p class="muted">Insert order records.</p>
+            <div class="actions">
+                <a href="{% url 'insert-documents' 'orders' %}"><button type="button">Open</button></a>
+            </div>
+        </div>
+        <div class="card">
+            <h3>List collection contents</h3>
+            <p class="muted">Display orders with a configurable limit.</p>
+            <div class="actions">
+                <a href="{% url 'list-collection' 'orders' %}"><button type="button">Open</button></a>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Find examples</h3>
+            <p class="muted">Run order find queries with filters.</p>
+            <div class="actions">
+                <a href="{% url 'find-examples' 'orders' %}"><button type="button">Open</button></a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

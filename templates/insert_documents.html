@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Add 10 documents</h1>
+<p class="muted"><a href="{% url 'index' %}">Back to dashboard</a></p>
+
+<section id="insert-documents">
+    <h2>Insert documents into the {{ collection }} collection</h2>
+    <form id="insert-documents-form" method="post">
+        {% csrf_token %}
+
+        <div id="documents-container" class="grid">
+            <div class="card document-entry" data-index="1">
+                {{ form.as_p }}
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Submit documents</button>
+        </div>
+        {% if errors %}
+            <div class="card">
+                <strong>Errors</strong>
+                <ul>
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {% if success %}
+            <div class="card">
+                <strong>Inserted {{ inserted_count }} documents</strong>
+                <pre>{{ inserted_ids }}</pre>
+            </div>
+        {% endif %}
+    </form>
+</section>
+{% endblock %}

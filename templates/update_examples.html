@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Update examples for {{ collection }} collection</h1>
+<p class="muted"><a href="{% url 'index' %}">Back to dashboard</a></p>
+
+<section id="update-examples">
+    <h2>Update documents (2 examples)</h2>
+    <div class="grid grid-2">
+        <form class="card update-example" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Run Update</button>
+            {% if error %}
+                <p class="muted">Error: {{ error }}</p>
+            {% endif %}
+        </form>
+    </div>
+</section>
+{% endblock %}

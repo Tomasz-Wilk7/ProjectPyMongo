@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Find examples for {{ collection }} collection</h1>
+<p class="muted"><a href="{% url 'index' %}">Back to dashboard</a></p>
+
+<section id="find-examples">
+    <h2>Filters for the examples</h2>
+    <div class="grid grid-2">
+        {% if collection == "users" %}
+            <form class="card find-example" method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Run Find</button>
+                {% if error %}
+                    <p class="muted">Error: {{ error }}</p>
+                {% endif %}
+                {% if result_json %}
+                    <h3>Under 18</h3>
+                    <pre>{{ result_json.under_18 }}</pre>
+
+                    <h3>By name</h3>
+                    <pre>{{ result_json.by_name }}</pre>
+
+                    <h3>By age range</h3>
+                    <pre>{{ result_json.by_age_range }}</pre>
+
+                    <h3>By email domain</h3>
+                    <pre>{{ result_json.by_email_domain }}</pre>
+
+                    <h3>Active users</h3>
+                    <pre>{{ result_json.active_users }}</pre>
+
+                    <h3>By City</h3>
+                    <pre>{{ result_json.by_city }}</pre>
+                {% endif %}
+            </form>
+        {% elif collection == "products" %}
+            <form class="card find-example" method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Run Find</button>
+                {% if error %}
+                    <p class="muted">Error: {{ error }}</p>
+                {% endif %}
+                {% if result_json %}
+                    <h3>By Name</h3>
+                    <pre>{{ result_json.by_name }}</pre>
+
+                    <h3>By Category</h3>
+                    <pre>{{ result_json.by_category }}</pre>
+
+                    <h3>By Price range</h3>
+                    <pre>{{ result_json.by_price_range }}</pre>
+
+                    <h3>By Min rating</h3>
+                    <pre>{{ result_json.by_min_rating }}</pre>
+
+                    <h3>Out of stock</h3>
+                    <pre>{{ result_json.out_of_stock }}</pre>
+
+                    <h3>By Stock Below</h3>
+                    <pre>{{ result_json.by_stock_below }}</pre>
+                {% endif %}
+            </form>
+        {% else %}
+            <form class="card find-example" method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Run Find</button>
+                {% if error %}
+                    <p class="muted">Error: {{ error }}</p>
+                {% endif %}
+                {% if result_json %}
+                    <h3>By Order Number</h3>
+                    <pre>{{ result_json.by_order_number }}</pre>
+
+                    <h3>By User Email</h3>
+                    <pre>{{ result_json.by_user_email }}</pre>
+
+                    <h3>By status</h3>
+                    <pre>{{ result_json.by_status }}</pre>
+
+                    <h3>By Payment Method</h3>
+                    <pre>{{ result_json.by_payment_method }}</pre>
+
+                    <h3>By Total Price Range</h3>
+                    <pre>{{ result_json.by_total_price_range }}</pre>
+
+                    <h3>By Min Stock</h3>
+                    <pre>{{ result_json.by_min_items }}</pre>
+                {% endif %}
+            </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

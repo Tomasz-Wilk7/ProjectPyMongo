@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>List {{ collection }} collection</h1>
+<p class="muted"><a href="{% url 'index' %}">Back to dashboard</a></p>
+
+<section id="list-collection">
+    <h2>Display documents with a limit</h2>
+    <form id="list-collection-form" class="grid grid-2" method="post">
+        {% csrf_token %}
+        <div>
+            <label for="list-limit">Limit</label>
+            <input type="number" id="list-limit" name="limit" min="1" placeholder="10" value="{{ limit }}" required>
+        </div>
+        <div class="actions">
+            <button type="submit">Load documents</button>
+        </div>
+    </form>
+    {% if error %}
+        <div class="card">
+            <strong>Error</strong>
+            <p>{{ error }}</p>
+        </div>
+    {% endif %}
+    {% if documents_json %}
+        <div class="card">
+            <strong>Documents</strong>
+            <table>
+                {% if collection == 'users' %}
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Age</th>
+                        <th>City</th>
+                        <th>Active</th>
+                        <th>Loyalty Points</th>
+                        <th>Created At</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                    {% for user in documents_json %}
+                        <tr>
+                            <td>{{ user.name }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.age }}</td>
+                            <td>{{ user.city }}</td>
+                            <td>
+                                {% if user.is_active %}
+                                    <span class="badge badge-success">Yes</span>
+                                {% else %}
+                                    <span class="badge badge-danger">No</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ user.loyalty_points }}</td>
+                            <td>{{ user.created_at }}</td>
+                            <td><a href="{% url 'update-object' collection user.id %}"><button>Edit</button></a></td>
+                            <td><a href="{% url 'delete-object' collection user.id %}"><button>Delete</button></a></td>
+                        </tr>
+                    {% endfor %}
+                {% elif collection == 'products' %}
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Rating</th>
+                        <th>Tags</th>
+                        <th>Created At</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                    {% for product in documents_json %}
+                        <tr>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.category }}</td>
+                            <td>${{ product.price }}</td>
+                            <td>{{ product.stock }}</td>
+                            <td>{{ product.rating }}</td>
+                            <td>{% for tag in product.tags %}<span class="badge badge-info">{{ tag }}</span> {% endfor %}</td>
+                            <td>{{ product.created_at }}</td>
+                            <td><a href="{% url 'update-object' collection product.id %}"><button>Edit</button></a></td>
+                            <td><a href="{% url 'delete-object' collection product.id %}"><button>Delete</button></a></td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <th>Order Number</th>
+                        <th>User Email</th>
+                        <th>Quantity</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Payment Method</th>
+                        <th>Delivery City</th>
+                        <th>Created At</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                    {% for order in documents_json %}
+                        <tr>
+                            <td>{{ order.order_number }}</td>
+                            <td>{{ order.user_email }}</td>
+                            <td>{{ order.items_count }}</td>
+                            <td>${{ order.total }}</td>
+                            <td>{{ order.status }}</td>
+                            <td>{{ order.payment_method }}</td>
+                            <td>{{ order.delivery_city }}</td>
+                            <td>{{ order.created_at }}</td>
+                            <td><a href="{% url 'update-object' collection order.id %}"><button>Edit</button></a></td>
+                            <td><a href="{% url 'delete-object' collection order.id %}"><button>Delete</button></a></td>
+                        </tr>
+                    {% endfor %}
+                {% endif %}
+            </table>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
